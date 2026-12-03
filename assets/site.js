@@ -3,7 +3,7 @@
    To switch analytics on, paste your Google Analytics 4 measurement ID below (it looks like G-XXXXXXXXXX).
    To switch on the call and WhatsApp buttons, fill in the numbers in CONTACT below. */
 (function(){
-  var GA_ID='';
+  var GA_ID='G-SJW0G3B3H2';
   var KEY='aiao-consent';
   function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
