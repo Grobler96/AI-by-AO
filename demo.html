@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Demo chatbot | AI by AO</title>
+<title>Your AI receptionist demo | AI by AO</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -63,18 +63,18 @@ input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px}
     try{
       var r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:slug,messages:history})});
       var j=await r.json().catch(function(){return{}});
-      if(r.status===410){state('This demo has ended','The 5 day preview for this business has finished. If you would like it live on your site, get in touch.');return}
+      if(r.status===410){state('This demo has ended','The 5 day preview for this business has finished. If you would like it answering your calls, get in touch and we can reopen it.');return}
       if(!r.ok||!j.reply){wait.textContent=j.error||'Something went wrong. Please try again.';wait.className='m note';history.pop()}
       else{wait.textContent=j.reply;history.push({role:'assistant',content:j.reply})}
     }catch(e){wait.textContent='Connection problem. Please try again.';wait.className='m note';history.pop()}
     busy=false;btn.disabled=false;log.scrollTop=log.scrollHeight;
   }
   function build(c){
-    document.title=c.business_name+' chatbot demo | AI by AO';
+    document.title=c.business_name+' AI receptionist demo | AI by AO';
     expiry.hidden=false;expiry.textContent='Free preview, '+left(c.expires_at);
     main.replaceChildren();
-    var h=el('h1');h.append('A chatbot for ');var sp=el('span',null,c.business_name);h.appendChild(sp);main.appendChild(h);
-    main.appendChild(el('p','sub','This is a free demo AI by AO built from the information on your own website. Ask it what a customer might ask. It is not live on your site, and this page closes on its own after 5 days.'));
+    var h=el('h1');h.append('Your AI receptionist, for ');var sp=el('span',null,c.business_name);h.appendChild(sp);main.appendChild(h);
+    main.appendChild(el('p','sub','This is a free demo AI by AO built from the information on your own website. It shows how an AI receptionist would answer a customer, here by text. On the phone it would answer calls the same way, 24/7. Ask it what a customer might ask. It is not live yet, and this page closes on its own after 5 days.'));
     var chat=el('div','chat');log=el('div','log');log.setAttribute('aria-live','polite');chat.appendChild(log);
     var chips=el('div','chips');
     ['What do you do?','How do I get a quote?','What areas do you cover?'].forEach(function(q){var b=el('button',null,q);b.type='button';b.onclick=function(){send(q)};chips.appendChild(b)});
@@ -83,13 +83,13 @@ input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px}
     btn=el('button','send','Send');btn.type='submit';f.appendChild(input);f.appendChild(btn);
     f.onsubmit=function(e){e.preventDefault();send(input.value)};chat.appendChild(f);main.appendChild(chat);
     add(c.greeting||('Hi, I am the demo assistant for '+c.business_name+'. How can I help?'),'bot');
-    var cta=el('div','cta');cta.append('Like it? Reply to the email, or ');var a=el('a',null,'get in touch');a.href='https://www.aibyao.com/#contact';cta.appendChild(a);cta.append(' and we can put it on your site, with your own services, prices and opening hours.');main.appendChild(cta);
+    var cta=el('div','cta');cta.append('Like it? Reply to the email, call or WhatsApp Oliver on 07904 984168, or ');var a=el('a',null,'get in touch');a.href='https://www.aibyao.com/#contact';cta.appendChild(a);cta.append(' and we can set it up to answer your calls, with your own services, prices and opening hours.');main.appendChild(cta);
     main.appendChild(el('p','fine','Demo assistant made by AI by AO. Answers come only from public information on your website, so check anything important with the business. Messages sent here are stored so we can improve the demo. Please do not type personal details.'));
   }
   if(!/^[a-z0-9-]{8,80}$/.test(slug)){state('Demo not found','This link is not valid.');return}
   fetch(API+'?slug='+encodeURIComponent(slug)).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
     if(x.s===200&&x.j.status==='ok')build(x.j);
-    else if(x.s===410)state('This demo has ended','The 5 day preview for '+(x.j.business_name||'this business')+' has finished. If you would like it live on your site, get in touch.');
+    else if(x.s===410)state('This demo has ended','The 5 day preview for '+(x.j.business_name||'this business')+' has finished. If you would like it answering your calls, get in touch and we can reopen it.');
     else state('Demo not found','This link is not valid.');
   }).catch(function(){state('Demo unavailable','Please try again in a moment.')});
 })();
