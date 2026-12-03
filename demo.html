@@ -83,7 +83,13 @@ input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px}
     btn=el('button','send','Send');btn.type='submit';f.appendChild(input);f.appendChild(btn);
     f.onsubmit=function(e){e.preventDefault();send(input.value)};chat.appendChild(f);main.appendChild(chat);
     add(c.greeting||('Hi, I am the demo assistant for '+c.business_name+'. How can I help?'),'bot');
-    var cta=el('div','cta');cta.append('Like it? Reply to the email, call or WhatsApp Oliver on 07904 984168, or ');var a=el('a',null,'get in touch');a.href='https://www.aibyao.com/#contact';cta.appendChild(a);cta.append(' and we can set it up to answer your calls, with your own services, prices and opening hours.');main.appendChild(cta);
+    var cta=el('div','cta');cta.append('Like it? Reply to the email, call or WhatsApp Oliver on 07904 984168, or ');var a=el('a',null,'get in touch');a.href='https://www.aibyao.com/#contact';cta.appendChild(a);cta.append(' and we can set it up to answer your calls, with your own services, prices and opening hours.');
+    var row=el('p',null);row.style.cssText='margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px';
+    function pill(t,h,ev){var a=el('a',null,t);a.href=h;a.style.cssText='display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:14px';a.onclick=function(){if(window.aiaoTrack)window.aiaoTrack(ev,{page:'outreach_demo'})};return a}
+    row.appendChild(pill('Chat to Oliver on WhatsApp','https://wa.me/447904984168?text='+encodeURIComponent('Hi, I saw my AI receptionist demo and would like to talk.'),'whatsapp_click'));
+    row.appendChild(pill('See how it works','https://www.aibyao.com/ai-phone-callers','demo_see_how'));
+    cta.appendChild(row);main.appendChild(cta);
+    if(window.aiaoTrack)window.aiaoTrack('outreach_demo_view',{page:'outreach_demo'});
     main.appendChild(el('p','fine','Demo assistant made by AI by AO. Answers come only from public information on your website, so check anything important with the business. Messages sent here are stored so we can improve the demo. Please do not type personal details.'));
   }
   if(!/^[a-z0-9-]{8,80}$/.test(slug)){state('Demo not found','This link is not valid.');return}
@@ -94,5 +100,6 @@ input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px}
   }).catch(function(){state('Demo unavailable','Please try again in a moment.')});
 })();
 </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
