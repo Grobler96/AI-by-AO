@@ -1,0 +1,51 @@
+{
+  "name": "example-depot",
+  "image": { "scalePxPerM": 5, "cropOrigin": [0, 0], "cropSize": [1000, 1000] },
+  "dockFace": { "northEnd": [620, 560], "southEnd": [700, 720], "shiftTowardYardM": 0, "bays": 6, "freeBay": 3 },
+  "approachPx": [
+    [60, 200, 11], [300, 230, 11, 14], [440, 250, 8, 12, "junction"],
+    [470, 300, 6, 12, "arcRoad"], [480, 360, 4, 0, "gate"], [482, 430, 5],
+    [478, 470, 5, 0, "cross"], [480, 520, 4, 14], [500, 560, 4, 0, "yardArc"]
+  ],
+  "yard": { "laneOffsetM": 18, "uTurnX": 4 },
+  "buildings": [ { "poly": [[640, 400], [760, 470], [790, 560], [740, 700], [716, 690], [650, 560]], "h": 8 } ],
+  "view": { "siteCenterPx": [560, 520] },
+  "text": {
+    "pageTitle": "Example Depot Brief",
+    "badge": "Example",
+    "routeName": "Example Depot, Anytown (fictional)",
+    "bayLabel": "Bay 3",
+    "avoidLabel": "Avoid",
+    "avoid": "Shift change, 06:00 to 06:30",
+    "layoutNote": "Fictional layout for testing the tooling",
+    "chip": "example layout",
+    "speedMph": 10,
+    "waitInCab": true,
+    "labels": { "entrance": "Depot road", "gate": "Gatehouse", "cross": "Slow: staff about", "yard": "Yard", "bay": "BAY {bay}", "stop": "Stop here, then reverse", "lounge": "Office: paperwork" },
+    "steps": [
+      ["Leave the main road", "Turn left at the junction signed for the depot."],
+      ["Turn into the depot road", "The depot road is the first turn on the left. Signal early."],
+      ["Stop at the barrier", "Stop at the barrier and report to the gatehouse on your left."],
+      ["Down the depot road", "Follow the road past the buildings on your right. The limit is 10 mph."],
+      ["Into the yard and turn round", "The road opens into the yard. The bays are on your left. Turn round in the open space at the end."],
+      ["Back along the bays", "Come back with the bays on your right and stop past your bay."],
+      ["Reverse on, bay on your right", "Hazards on. Reverse onto bay {bay}. Stop if you lose sight of your banksman."],
+      ["Paperwork, then wait", "Hand in your paperwork and keys, then wait in your cab while they unload."]
+    ],
+    "road": {
+      "heading": "Getting to Example Depot",
+      "intro": "Replace these legs with the real road directions.",
+      "items": [
+        { "badge": "M99", "cls": "m", "title": "M99 to junction 4", "text": "Leave at junction 4." },
+        { "badge": "A123", "cls": "a", "title": "A123 towards Anytown", "text": "Follow it for 3 miles." },
+        { "callout": "<b>Example warning:</b> the sat nav may send you down a residential street. Stay on the A123." },
+        { "badge": "SITE", "cls": "w", "title": "Depot road, first left", "text": "The gate is 100 m along.", "tbc": true }
+      ],
+      "side": [ { "h": "When you get there", "items": ["<b>Example fact one.</b>", "<b>Example fact two.</b>"] } ],
+      "source": "Fictional example."
+    },
+    "docketFrom": "Supplier Ltd → Example Depot, Anytown",
+    "docketRows": [ ["Run", "EX-001"], ["Bay", "3"] ],
+    "url": "https://baybrief.example/s/example"
+  }
+}
